@@ -1,0 +1,5 @@
+import java.util.*;
+public class TestEngine {
+    static void near(double a,double b,double tol){if(Math.abs(a-b)>tol||!Double.isFinite(a))throw new AssertionError(a+" != "+b);}
+    public static void main(String[] args){for(int i=0;i<6;i++){Engine.Result r=Engine.solve(i,Engine.defaults(i));if(r.rows().isEmpty())throw new AssertionError();System.out.println(Engine.MODULES[i]+": OK");}Map<String,String>d=Engine.defaults(0);d.put("datos","4,6,5,8,7");Engine.Result r=Engine.solve(0,d);near(r.rows().get(0).value(),6,1e-10);near(r.rows().get(1).value(),2.5,1e-10);d=Engine.defaults(2);d.put("lam","10");d.put("mu","15");r=Engine.solve(2,d);near(r.rows().get(3).value(),12,1e-10);near(r.rows().get(4).value(),8,1e-10);d.put("mu","5");try{Engine.solve(2,d);throw new AssertionError("Entrada inválida aceptada");}catch(IllegalArgumentException expected){}near(Special.tQuantile(.025,9),2.2621571628540993,1e-8);near(Special.normalQuantile(.025),1.959963984540054,1e-8);near(Special.tP(2,10),.07338803477074039,1e-8);near(Special.fP(3,2,15),.08017514100741013,1e-8);near(Special.gammaQ(2,3),.1991482734714558,1e-8);System.out.println("Pruebas completadas.");}
+}
